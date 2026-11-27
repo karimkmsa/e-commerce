@@ -22,7 +22,7 @@ export const signIn = catchAsyncError(async (req, res, next) => {
     const match = await bcrypt.compare(password, isFound.password);
 
     if (isFound && match) {
-        let token = jwt.sign({ name: isFound.name, userId: isFound._id, role: isFound.role }, "treka")
+        let token = jwt.sign({ name: isFound.name, userId: isFound._id, role: isFound.role }, process.env.JWT_SECRET)
         return res.json({message:"success", token})
     }   
   next(new AppError("incorrect email or password", 401))
@@ -48,7 +48,7 @@ export const protectRoutes = catchAsyncError(async (req, res, next) => {
     console.log(token);
     if (!token) return next(new AppError("please provide token", 401))
     
-    let decoded = await jwt.verify(token, "treka");
+    let decoded = await jwt.verify(token, process.env.JWT_SECRET);
 
 
     let user = await userModel.findById(decoded.userId)

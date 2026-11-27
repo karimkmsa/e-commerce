@@ -8,7 +8,7 @@ import { orderModel } from '../../../databases/models/order.model.js';
 import { cartModel } from '../../../databases/models/cart.model.js';
 import { productModel } from '../../../databases/models/product.model.js';
 import Stripe from "stripe";
-const stripe = new Stripe("sk_test_51N9sq0FdpscXN88i6ODiMOykcjMCelk6MbCnifHv3ZGoBBAfoCOeunOilTyVvYvC6tbzEfZFIgxXGzm0ZHCWw77B00OxoHFxTx");
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
 
 
 const createCacheOrder = catchAsyncError(async(req, res, nex) => {
